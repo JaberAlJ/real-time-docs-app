@@ -1,7 +1,11 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <div className="flex min-h-screen items-center justify-center">
-      <h1>Real Time Docs App</h1>
+      Click &nbsp;<Link href="/documents/123">
+        <span className="text-blue-500 underline">here</span>
+      </Link>&nbsp; to go to document id
     </div>
   );
 }
