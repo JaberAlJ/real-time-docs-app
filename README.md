@@ -13,4 +13,7 @@ npm install @tiptap/extension-list
 npm install @tiptap/extension-table
 npm install @tiptap/extension-image
 npm install tiptap-extension-resize-image
+
+# Install Zustand for state management
+npm install zustand
 ```
