@@ -1,2 +1,1 @@
-# real-time-docs-app
-Real Time Docs App
+# Real Time Docs App
