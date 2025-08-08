@@ -1,6 +1,5 @@
 'use client'
 
-import { cn } from "@/lib/utils";
 import {
     BoldIcon,
     ItalicIcon, 
@@ -16,30 +15,9 @@ import {
 } from "lucide-react";
 import { useEditorStore } from "@/store/use-editor-store";
 import { Separator } from "@/components/ui/separator";
-
-interface ToolbarProops {
-    onClick?: () => void;
-    isActive?: boolean;
-    icon: LucideIcon;
-}
-
-const ToolbarButton = ({
-    onClick,
-    isActive,
-    icon: Icon,
-}: ToolbarProops) => {
-    return (
-        <button
-            onClick={onClick}
-            className={cn(
-                "text-sm h-7 min-w-7 flex items-center justify-center rounded-sm hover:bg-neutral-200/80",
-                isActive && "bg-blue-200"
-            )}
-        >
-            <Icon className="size-4" />
-        </button>
-    )
-}
+import ToolbarButton from "./ToolbarButton";
+import FontFamilyButton from "./FontFamilyButton";
+import HeadingLevelButton from "./HeadingLevelButton";
 
 const Toolbar = () => {
     const { editor } = useEditorStore();
@@ -124,7 +102,9 @@ const Toolbar = () => {
                 />
             ))}
             <Separator orientation="vertical" className="h-6 bg-neutral-300" />
+            <FontFamilyButton />
             <Separator orientation="vertical" className="h-6 bg-neutral-300" />
+            <HeadingLevelButton />
             <Separator orientation="vertical" className="h-6 bg-neutral-300" />
             <Separator orientation="vertical" className="h-6 bg-neutral-300" />
             {sections[1].map((item) => (

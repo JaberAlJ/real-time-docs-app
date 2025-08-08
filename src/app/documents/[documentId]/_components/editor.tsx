@@ -6,35 +6,37 @@ import { TaskItem, TaskList } from '@tiptap/extension-list'
 import { TableKit } from '@tiptap/extension-table'
 import Image from '@tiptap/extension-image'
 import ImageResize from 'tiptap-extension-resize-image'
+import { FontFamily, TextStyle } from '@tiptap/extension-text-style'
+import Heading from '@tiptap/extension-heading'
 
 import { useEditorStore } from '@/store/use-editor-store'
 
 const Editor = () => {
-    const { setEditor} = useEditorStore();
+    const { setEditor } = useEditorStore();
 
     const editor = useEditor({
-        onCreate({ editor}) {
+        onCreate({ editor }) {
             setEditor(editor);
         },
         onDestroy() {
             setEditor(null);
         },
-        onUpdate({ editor}) {
+        onUpdate({ editor }) {
             setEditor(editor);
         },
-        onSelectionUpdate({ editor}) {
+        onSelectionUpdate({ editor }) {
             setEditor(editor);
         },
-        onTransaction({ editor}) {
+        onTransaction({ editor }) {
             setEditor(editor);
         },
-        onFocus({ editor}) {
+        onFocus({ editor }) {
             setEditor(editor);
         },
-        onBlur({ editor}) {
+        onBlur({ editor }) {
             setEditor(editor);
         },
-        onContentError({ editor}) {
+        onContentError({ editor }) {
             setEditor(editor);
         },
         editorProps: {
@@ -54,6 +56,11 @@ const Editor = () => {
             }),
             Image,
             ImageResize,
+            FontFamily,
+            TextStyle,
+            Heading.configure({
+                levels: [1, 2, 3, 4, 5],
+            }),
         ],
         content: `
             <table>
