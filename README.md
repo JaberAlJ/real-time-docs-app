@@ -25,4 +25,7 @@ npm install zustand
 # Install React-Color
 npm install react-color
 npm install --save @types/react-color
+
+# Install React-Icons
+npm install react-icons
 ```
