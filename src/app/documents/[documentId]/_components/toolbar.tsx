@@ -22,6 +22,8 @@ import TextColorButton from "./buttons/text-color-button";
 import HighlightColorButton from "./buttons/highlight-color-button";
 import LinkButton from "./buttons/link-button";
 import ImageButton from "./buttons/image-button";
+import AlignButton from "./buttons/align-button";
+import ListButton from "./buttons/list-button";
 
 const Toolbar = () => {
     const { editor } = useEditorStore();
@@ -122,6 +124,8 @@ const Toolbar = () => {
             <Separator orientation="vertical" className="h-6 bg-neutral-300" />
             <LinkButton />
             <ImageButton />
+            <AlignButton />
+            <ListButton />
             {sections[2].map((item) => (
                 <ToolbarButton
                 key={item.label}

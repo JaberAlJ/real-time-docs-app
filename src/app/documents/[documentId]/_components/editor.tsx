@@ -6,14 +6,15 @@ import { TaskItem, TaskList } from '@tiptap/extension-list'
 import { TableKit } from '@tiptap/extension-table'
 import Image from '@tiptap/extension-image'
 import ImageResize from 'tiptap-extension-resize-image'
-import { 
-    FontFamily, 
-    TextStyle, 
-    Color,
-} from '@tiptap/extension-text-style'
 import Heading from '@tiptap/extension-heading'
 import Highlight from '@tiptap/extension-highlight'
 import Link from '@tiptap/extension-link'
+import TextAlign from '@tiptap/extension-text-align'
+import {
+    FontFamily,
+    TextStyle,
+    Color,
+} from '@tiptap/extension-text-style'
 
 import { useEditorStore } from '@/store/use-editor-store'
 
@@ -75,7 +76,10 @@ const Editor = () => {
                 openOnClick: false,
                 autolink: true,
                 defaultProtocol: 'https',
-            })
+            }),
+            TextAlign.configure({
+                types: ['heading', 'paragraph'],
+            }),
         ],
         content: `
             <table>
