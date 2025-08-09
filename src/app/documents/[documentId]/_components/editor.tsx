@@ -11,9 +11,10 @@ import Highlight from '@tiptap/extension-highlight'
 import Link from '@tiptap/extension-link'
 import TextAlign from '@tiptap/extension-text-align'
 import {
-    FontFamily,
     TextStyle,
+    FontFamily,
     Color,
+    FontSize,
 } from '@tiptap/extension-text-style'
 
 import { useEditorStore } from '@/store/use-editor-store'
@@ -80,6 +81,7 @@ const Editor = () => {
             TextAlign.configure({
                 types: ['heading', 'paragraph'],
             }),
+            FontSize,
         ],
         content: `
             <table>

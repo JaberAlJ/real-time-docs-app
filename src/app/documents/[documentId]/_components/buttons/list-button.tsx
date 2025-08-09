@@ -5,10 +5,6 @@ import {
     DropdownMenuTrigger, 
 } from "@/components/ui/dropdown-menu";
 import { 
-    AlignCenterIcon, 
-    AlignJustifyIcon, 
-    AlignLeftIcon, 
-    AlignRightIcon,
     ListIcon,
     ListOrderedIcon,
 } from "lucide-react";

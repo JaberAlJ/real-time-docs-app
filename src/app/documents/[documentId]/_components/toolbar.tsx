@@ -24,6 +24,7 @@ import LinkButton from "./buttons/link-button";
 import ImageButton from "./buttons/image-button";
 import AlignButton from "./buttons/align-button";
 import ListButton from "./buttons/list-button";
+import FontSizeButton from "./buttons/font-size-button";
 
 const Toolbar = () => {
     const { editor } = useEditorStore();
@@ -112,6 +113,7 @@ const Toolbar = () => {
             <Separator orientation="vertical" className="h-6 bg-neutral-300" />
             <HeadingLevelButton />
             <Separator orientation="vertical" className="h-6 bg-neutral-300" />
+            <FontSizeButton />
             <Separator orientation="vertical" className="h-6 bg-neutral-300" />
             {sections[1].map((item) => (
                 <ToolbarButton
