@@ -25,6 +25,7 @@ import ImageButton from "./buttons/image-button";
 import AlignButton from "./buttons/align-button";
 import ListButton from "./buttons/list-button";
 import FontSizeButton from "./buttons/font-size-button";
+import LineHeightButton from "./buttons/line-height-button";
 
 const Toolbar = () => {
     const { editor } = useEditorStore();
@@ -127,6 +128,7 @@ const Toolbar = () => {
             <LinkButton />
             <ImageButton />
             <AlignButton />
+            <LineHeightButton />
             <ListButton />
             {sections[2].map((item) => (
                 <ToolbarButton

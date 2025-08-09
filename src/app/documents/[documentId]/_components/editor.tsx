@@ -15,6 +15,7 @@ import {
     FontFamily,
     Color,
     FontSize,
+    LineHeight,
 } from '@tiptap/extension-text-style'
 
 import { useEditorStore } from '@/store/use-editor-store'
@@ -82,6 +83,7 @@ const Editor = () => {
                 types: ['heading', 'paragraph'],
             }),
             FontSize,
+            LineHeight
         ],
         content: `
             <table>
