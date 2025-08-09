@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 import { LucideIcon } from "lucide-react";
 
-interface ToolbarProops {
+interface ToolbarProps {
     onClick?: () => void;
     isActive?: boolean;
     icon: LucideIcon;
@@ -12,7 +12,7 @@ const ToolbarButton = ({
     onClick,
     isActive,
     icon: Icon,
-}: ToolbarProops) => {
+}: ToolbarProps) => {
     return (
         <button
             onClick={onClick}

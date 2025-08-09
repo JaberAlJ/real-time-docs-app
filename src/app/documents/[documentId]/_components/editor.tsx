@@ -6,8 +6,9 @@ import { TaskItem, TaskList } from '@tiptap/extension-list'
 import { TableKit } from '@tiptap/extension-table'
 import Image from '@tiptap/extension-image'
 import ImageResize from 'tiptap-extension-resize-image'
-import { FontFamily, TextStyle } from '@tiptap/extension-text-style'
+import { FontFamily, TextStyle, Color } from '@tiptap/extension-text-style'
 import Heading from '@tiptap/extension-heading'
+import Highlight from '@tiptap/extension-highlight'
 
 import { useEditorStore } from '@/store/use-editor-store'
 
@@ -61,23 +62,26 @@ const Editor = () => {
             Heading.configure({
                 levels: [1, 2, 3, 4, 5],
             }),
+            Color,
+            Highlight.configure({
+                multicolor: true
+            }),
         ],
         content: `
             <table>
             <tbody>
                 <tr>
-                <th>Name</th>
-                <th colspan="3">Description</th>
+                    <th>Name</th>
+                    <th colspan="3">Description</th>
                 </tr>
                 <tr>
-                <td>Cyndi Lauper</td>
-                <td>Singer</td>
-                <td>Songwriter</td>
-                <td>Actress</td>
+                    <td>Cyndi Lauper</td>
+                    <td>Singer</td>
+                    <td>Songwriter</td>
+                    <td>Actress</td>
                 </tr>
             </tbody>
             </table>
-            <img src="https://placehold.co/800x400" />
             <img src="https://placehold.co/800x400/6A00F5/white" />
         `,
         // Don't render immediately on the server to avoid SSR issues

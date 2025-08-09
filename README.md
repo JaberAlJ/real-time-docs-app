@@ -15,7 +15,12 @@ npm install @tiptap/extension-image
 npm install tiptap-extension-resize-image
 npm install @tiptap/extension-text-style
 npm install @tiptap/extension-heading
+npm install @tiptap/extension-highlight
 
 # Install Zustand for state management
 npm install zustand
+
+# Install React-Color
+npm install react-color
+npm install --save @types/react-color
 ```
