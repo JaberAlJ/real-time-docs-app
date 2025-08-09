@@ -286,4 +286,14 @@
       outline: 3px solid var(--purple);
     }
   }
+
+  /* Link specific styles */
+  a {
+    @apply text-blue-600;
+    cursor: pointer;
+
+    &:hover {
+      @apply underline;
+    }
+  }
 }

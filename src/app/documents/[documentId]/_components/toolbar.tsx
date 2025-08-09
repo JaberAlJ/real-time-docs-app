@@ -15,11 +15,13 @@ import {
 } from "lucide-react";
 import { useEditorStore } from "@/store/use-editor-store";
 import { Separator } from "@/components/ui/separator";
-import ToolbarButton from "./toolbar-button";
-import FontFamilyButton from "./font-family-button";
-import HeadingLevelButton from "./heading-level-button";
-import TextColorButton from "./text-color-button";
-import HighlightColorButton from "./highlight-color-button";
+import ToolbarButton from "./buttons/toolbar-button";
+import FontFamilyButton from "./buttons/font-family-button";
+import HeadingLevelButton from "./buttons/heading-level-button";
+import TextColorButton from "./buttons/text-color-button";
+import HighlightColorButton from "./buttons/highlight-color-button";
+import LinkButton from "./buttons/link-button";
+import ImageButton from "./buttons/image-button";
 
 const Toolbar = () => {
     const { editor } = useEditorStore();
@@ -118,6 +120,8 @@ const Toolbar = () => {
             <TextColorButton />
             <HighlightColorButton />
             <Separator orientation="vertical" className="h-6 bg-neutral-300" />
+            <LinkButton />
+            <ImageButton />
             {sections[2].map((item) => (
                 <ToolbarButton
                 key={item.label}

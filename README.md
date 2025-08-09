@@ -16,6 +16,7 @@ npm install tiptap-extension-resize-image
 npm install @tiptap/extension-text-style
 npm install @tiptap/extension-heading
 npm install @tiptap/extension-highlight
+npm install @tiptap/extension-link
 
 # Install Zustand for state management
 npm install zustand
