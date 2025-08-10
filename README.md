@@ -28,4 +28,7 @@ npm install --save @types/react-color
 
 # Install React-Icons
 npm install react-icons
+
+# Install nuqs for search params state
+npm install nuqs
 ```
