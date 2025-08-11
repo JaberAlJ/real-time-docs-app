@@ -3,7 +3,7 @@ import { PaginationStatus } from 'convex/react';
 import { LoaderIcon } from 'lucide-react';
 
 import DocumentRow from './document-row';
-import { Doc } from '../../../../convex/_generated/dataModel'
+import { Button } from '@/components/ui/button';
 import { 
     Table, 
     TableBody, 
@@ -12,6 +12,8 @@ import {
     TableHeader, 
     TableRow,
 } from '@/components/ui/table';
+
+import { Doc } from '../../../../convex/_generated/dataModel'
 
 interface DocumentsTableProps {
     documents: Doc<"documents">[] | undefined;
@@ -59,6 +61,16 @@ const DocumentsTable = ({ documents, status, loadMore }: DocumentsTableProps) =>
                     )}
                 </Table>
             )}
+            <div className='flex items-center justify-center'>
+                <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => loadMore(5)}
+                    disabled={status !== "CanLoadMore"}
+                >
+                    {status === "CanLoadMore" ? "Load more" : "No more documents"}
+                </Button>
+            </div>
         </div>
     )
 }
