@@ -1,17 +1,18 @@
 "use client";
 
-import { useQuery } from "convex/react";
+import { usePaginatedQuery } from "convex/react";
 
 import Navbar from "./_components/navbar";
 import TemplatesGallery from "./_components/templates-gallery";
+import DocumentsTable from "./_components/documents-table";
 import { api } from "../../../convex/_generated/api";
 
 export default function Home() {
-  const documents = useQuery(api.documents.getDocuments);
-
-  if (documents === undefined) {
-    return <div>Loading...</div>;
-  }
+  const {
+    results,
+    status,
+    loadMore
+  } = usePaginatedQuery(api.documents.getDocuments, {}, {initialNumItems: 5});
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -20,9 +21,11 @@ export default function Home() {
       </div>
       <div className="mt-16">
         <TemplatesGallery />
-        {documents?.map((doc) => (
-          <p key={doc._id}>{doc.title}</p>
-        ))}
+        <DocumentsTable 
+          documents={results}
+          status={status}
+          loadMore={loadMore}
+        />
       </div>
     </div>
   );

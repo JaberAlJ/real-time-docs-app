@@ -1,8 +1,12 @@
 "use client"
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useMutation } from "convex/react";
+
 import { cn } from "@/lib/utils"
 import { templates } from "@/constants/templates";
-
+import { api } from "../../../../convex/_generated/api";
 import {
     Carousel,
     CarouselContent,
@@ -12,7 +16,20 @@ import {
 } from "@/components/ui/carousel"
 
 const TemplatesGallery = () => {
-    const isCreating = false;
+    const router = useRouter();
+    const createDocument = useMutation(api.documents.createDocument);
+    const [isCreating, setIsCreating] = useState(false);
+
+    const onTemplateClick = (title: string, initialContent: string) => {
+        setIsCreating(true);
+        createDocument({ title, initialContent })
+            .then((documentId) => {
+                router.push(`/documents/${documentId}`);
+            })
+            .finally(() => {
+                setIsCreating(false);
+            });
+    };
 
     return (
         <div className="bg-[#F1F3F4]">
@@ -33,7 +50,7 @@ const TemplatesGallery = () => {
                                 )}>
                                     <button
                                         disabled={isCreating}
-                                        onClick={() => { }}
+                                        onClick={() => onTemplateClick(template.label, "")}     //TODO
                                         style={{
                                             backgroundImage: `url(${template.imageUrl})`,
                                             backgroundSize: "cover",

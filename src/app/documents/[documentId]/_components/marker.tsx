@@ -1,6 +1,6 @@
 import { FaCaretDown } from 'react-icons/fa'
 
-type Props = {
+interface MarkerProps {
     position: number,
     isLeft: boolean,
     isDragging: boolean,
@@ -14,7 +14,7 @@ const Marker = ({
     isDragging,
     onMouseDown,
     onDoubleClick
-}: Props) => {
+}: MarkerProps) => {
     return (
         <div 
             className='absolute top-0 w-4 h-full cursor-ew-resize z-[5] group -ml-2'
