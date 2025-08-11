@@ -2,17 +2,21 @@
 
 import { usePaginatedQuery } from "convex/react";
 
+import { useSearchParam } from "@/hooks/use-search-param";
+
 import Navbar from "./_components/navbar";
 import TemplatesGallery from "./_components/templates-gallery";
 import DocumentsTable from "./_components/documents-table";
 import { api } from "../../../convex/_generated/api";
 
 export default function Home() {
+  const [ search ] = useSearchParam();
+
   const {
     results,
     status,
     loadMore
-  } = usePaginatedQuery(api.documents.getDocuments, {}, {initialNumItems: 5});
+  } = usePaginatedQuery(api.documents.getDocuments, { search }, {initialNumItems: 5});
 
   return (
     <div className="min-h-screen flex flex-col">
