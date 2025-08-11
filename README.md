@@ -31,4 +31,10 @@ npm install react-icons
 
 # Install nuqs for search params state
 npm install nuqs
+
+# Install the Convex client and server library
+npm install convex
+
+# Set up a Convex dev deployment
+npx convex dev
 ```
