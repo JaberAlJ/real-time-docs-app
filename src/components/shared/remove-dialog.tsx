@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from 'react'
+import { toast } from 'sonner';
 
 import { useMutation } from 'convex/react';
 
@@ -54,6 +55,8 @@ const RemoveDialog = ({
                             e.stopPropagation();
                             setIsRemoving(true);
                             remove({ id: documentId })
+                                .catch(() => toast.error("Something went wrong"))
+                                .then(() => toast.success("Document removed successfully"))
                                 .finally(() => setIsRemoving(false));
                         }}
                     >

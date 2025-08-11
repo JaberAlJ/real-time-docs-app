@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from 'react'
+import { toast } from 'sonner';
 
 import { useMutation } from 'convex/react';
 
@@ -9,7 +10,7 @@ import { Id } from '../../../convex/_generated/dataModel'
 
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
-import { 
+import {
     Dialog,
     DialogContent,
     DialogDescription,
@@ -44,8 +45,13 @@ const RenameDialog = ({
             id: documentId,
             title: title.trim() || "Untitled"
         })
-            .then(() => setOpen(false))
-            .finally(() => setIsUpdating(false));
+
+            .catch(() => toast.error("Something went wrong"))
+            .then(() => toast.success("Document renamed successfully"))
+            .finally(() => {
+                setIsUpdating(false);
+                setOpen(false);
+            });
     };
 
     return (
@@ -62,7 +68,7 @@ const RenameDialog = ({
                         </DialogDescription>
                     </DialogHeader>
                     <div className='my-4'>
-                        <Input 
+                        <Input
                             placeholder='Document Title'
                             value={title}
                             onClick={(e) => e.stopPropagation()}
