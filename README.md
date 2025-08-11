@@ -37,4 +37,7 @@ npm install convex
 
 # Set up a Convex dev deployment
 npx convex dev
+
+# Install @clerk/nextjs
+npm install @clerk/nextjs
 ```
