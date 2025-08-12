@@ -1,27 +1,35 @@
 'use client'
 
-import { useEditor, EditorContent } from '@tiptap/react'
-import StarterKit from '@tiptap/starter-kit'
-import { TaskItem, TaskList } from '@tiptap/extension-list'
-import { TableKit } from '@tiptap/extension-table'
-import Image from '@tiptap/extension-image'
-import ImageResize from 'tiptap-extension-resize-image'
-import Heading from '@tiptap/extension-heading'
-import Highlight from '@tiptap/extension-highlight'
-import Link from '@tiptap/extension-link'
-import TextAlign from '@tiptap/extension-text-align'
-import {
-    TextStyle,
-    FontFamily,
-    Color,
-    FontSize,
-    LineHeight,
-} from '@tiptap/extension-text-style'
+import { useLiveblocksExtension, } from "@liveblocks/react-tiptap";
+import { useEditorStore } from '@/store/use-editor-store';
 
-import { useEditorStore } from '@/store/use-editor-store'
-import { Ruler } from './ruler'
+import { Ruler } from './ruler/ruler';
+import { Threads } from "./liveblocks/threads";
+
+import { useEditor, EditorContent } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+
+import TaskList from '@tiptap/extension-task-list';
+import TaskItem from '@tiptap/extension-task-item';
+import Table from '@tiptap/extension-table';
+import TableRow from '@tiptap/extension-table-row';
+import TableHeader from '@tiptap/extension-table-header';
+import TableCell from '@tiptap/extension-table-cell';
+import Image from '@tiptap/extension-image';
+import ResizeImage from 'tiptap-extension-resize-image';
+import Underline from '@tiptap/extension-underline';
+import TextStyle from '@tiptap/extension-text-style';
+import FontFamily from '@tiptap/extension-font-family';
+import Heading from '@tiptap/extension-heading';
+import Highlight from '@tiptap/extension-highlight';
+import Color from '@tiptap/extension-color';
+import Link from '@tiptap/extension-link';
+import TextAlign from '@tiptap/extension-text-align';
+import { FontSizeExtension } from "@/extensions/font-size";
+import { LineHeightExtension } from "@/extensions/line-height";
 
 const Editor = () => {
+    const liveblocks = useLiveblocksExtension();
     const { setEditor } = useEditorStore();
 
     const editor = useEditor({
@@ -56,18 +64,25 @@ const Editor = () => {
             },
         },
         extensions: [
-            StarterKit,
+            liveblocks,
+            StarterKit.configure({
+                history: false,
+            }),
             TaskList,
             TaskItem.configure({
                 nested: true,
             }),
-            TableKit.configure({
-                table: { resizable: true },
+            Table.configure({
+                resizable: true,
             }),
+            TableRow,
+            TableHeader,
+            TableCell,
             Image,
-            ImageResize,
-            FontFamily,
+            ResizeImage,
+            Underline,
             TextStyle,
+            FontFamily,
             Heading.configure({
                 levels: [1, 2, 3, 4, 5],
             }),
@@ -83,10 +98,9 @@ const Editor = () => {
             TextAlign.configure({
                 types: ['heading', 'paragraph'],
             }),
-            FontSize,
-            LineHeight
+            FontSizeExtension,
+            LineHeightExtension,
         ],
-        // Don't render immediately on the server to avoid SSR issues
         immediatelyRender: false,
     })
 
@@ -95,6 +109,7 @@ const Editor = () => {
             <Ruler />
             <div className='min-w-max flex justify-center w-[816px] py-4 print:py-0 mx-auto print:w-full print:min-w-0'>
                 <EditorContent editor={editor} />
+                <Threads editor={editor} />
             </div>
         </div>
     )

@@ -27,7 +27,7 @@ import ListButton from "./buttons/list-button";
 import FontSizeButton from "./buttons/font-size-button";
 import LineHeightButton from "./buttons/line-height-button";
 
-const Toolbar = () => {
+const EditorToolbar = () => {
     const { editor } = useEditorStore();
 
     const sections: {
@@ -85,8 +85,8 @@ const Toolbar = () => {
                 {
                     label: "Comment",
                     icon: MessageSquarePlusIcon,
-                    isActive: false,    //TODO
-                    onClick: () => console.log("Comment"),  //TODO
+                    isActive: editor?.isActive("LiveblocksCommentMark"),
+                    onClick: () => editor?.chain().focus().addPendingComment().run(),
                 },
                 {
                     label: "List Todo",
@@ -140,4 +140,4 @@ const Toolbar = () => {
     )
 }
 
-export default Toolbar
+export default EditorToolbar

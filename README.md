@@ -6,18 +6,10 @@ npx shadcn@latest init
 npx shadcn@latest add --all
 
 # Install tiptap dependencies
-npm install @tiptap/react @tiptap/pm @tiptap/starter-kit
+npm install @tiptap/react@2.10.2  @tiptap/pm@2.10.2  @tiptap/starter-kit@2.10.2 
 
 # Install Tiptap extensions
-npm install @tiptap/extension-list
-npm install @tiptap/extension-table
-npm install @tiptap/extension-image
-npm install tiptap-extension-resize-image
-npm install @tiptap/extension-text-style
-npm install @tiptap/extension-heading
-npm install @tiptap/extension-highlight
-npm install @tiptap/extension-link
-npm install @tiptap/extension-text-align
+npm install @tiptap/extension-task-list@2.10.2 @tiptap/extension-task-item@2.10.2 @tiptap/extension-table@2.10.2 @tiptap/extension-table-row@2.10.2 @tiptap/extension-table-header@2.10.2 @tiptap/extension-table-cell@2.10.2 @tiptap/extension-image@2.10.2 tiptap-extension-resize-image@1.2.1 @tiptap/extension-underline@2.10.2 @tiptap/extension-text-style@2.10.2 @tiptap/extension-font-family@2.10.2 @tiptap/extension-heading@2.10.2 @tiptap/extension-highlight@2.10.2 @tiptap/extension-color@2.10.2 @tiptap/extension-link@2.10.2 @tiptap/extension-text-align@2.10.2 --legacy-peer-deps
 
 # Install Zustand for state management
 npm install zustand
@@ -40,4 +32,12 @@ npx convex dev
 
 # Install @clerk/nextjs
 npm install @clerk/nextjs
+
+# Install Liveblocks, required Tiptap extension and Protocols
+npm install @liveblocks/client@2.12.2 @liveblocks/react@2.12.2 @liveblocks/react-ui@2.12.2 @liveblocks/react-tiptap@2.12.2 --legacy-peer-deps
+npm install @tiptap/extension-collaboration@2.10.2 @tiptap/extension-collaboration-cursor@2.10.2 --legacy-peer-deps
+npm install y-protocols --legacy-peer-deps
+
+# Initialize the liveblocks.config.ts file
+npx create-liveblocks-app@2.20240816.0 --init --framework react
 ```
