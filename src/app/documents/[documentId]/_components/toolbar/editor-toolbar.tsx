@@ -15,17 +15,17 @@ import {
 } from "lucide-react";
 import { useEditorStore } from "@/store/use-editor-store";
 import { Separator } from "@/components/ui/separator";
-import ToolbarButton from "./buttons/toolbar-button";
-import FontFamilyButton from "./buttons/font-family-button";
-import HeadingLevelButton from "./buttons/heading-level-button";
-import TextColorButton from "./buttons/text-color-button";
-import HighlightColorButton from "./buttons/highlight-color-button";
-import LinkButton from "./buttons/link-button";
-import ImageButton from "./buttons/image-button";
-import AlignButton from "./buttons/align-button";
-import ListButton from "./buttons/list-button";
-import FontSizeButton from "./buttons/font-size-button";
-import LineHeightButton from "./buttons/line-height-button";
+import ToolbarButton from "../buttons/toolbar-button";
+import FontFamilyButton from "../buttons/font-family-button";
+import HeadingLevelButton from "../buttons/heading-level-button";
+import TextColorButton from "../buttons/text-color-button";
+import HighlightColorButton from "../buttons/highlight-color-button";
+import LinkButton from "../buttons/link-button";
+import ImageButton from "../buttons/image-button";
+import AlignButton from "../buttons/align-button";
+import ListButton from "../buttons/list-button";
+import FontSizeButton from "../buttons/font-size-button";
+import LineHeightButton from "../buttons/line-height-button";
 
 const EditorToolbar = () => {
     const { editor } = useEditorStore();

@@ -3,8 +3,8 @@
 import { useLiveblocksExtension, } from "@liveblocks/react-tiptap";
 import { useEditorStore } from '@/store/use-editor-store';
 
-import { Ruler } from './ruler/ruler';
-import { Threads } from "./liveblocks/threads";
+import { Ruler } from "../ruler/ruler";
+import { Threads } from "../liveblocks/threads";
 
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';

@@ -19,6 +19,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger
 } from '../ui/alert-dialog';
+import { useRouter } from 'next/navigation';
 
 interface RemoveDialogProps {
     documentId: Id<"documents">;
@@ -29,6 +30,7 @@ const RemoveDialog = ({
     documentId,
     children
 }: RemoveDialogProps) => {
+    const router = useRouter();
     const remove = useMutation(api.documents.removeById);
 
     const [isRemoving, setIsRemoving] = useState(false)
@@ -56,8 +58,10 @@ const RemoveDialog = ({
                             setIsRemoving(true);
                             remove({ id: documentId })
                                 .catch(() => toast.error("Something went wrong"))
-                                .then(() => toast.success("Document removed successfully"))
-                                .finally(() => setIsRemoving(false));
+                                .then(() => {
+                                    toast.success("Document removed successfully");
+                                    router.push('/')
+                                }).finally(() => setIsRemoving(false));
                         }}
                     >
                         Delete
