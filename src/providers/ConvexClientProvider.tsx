@@ -14,7 +14,7 @@ import {
     Unauthenticated,
     AuthLoading,
 } from "convex/react";
-import FullscreenLoader from "../shared/fullscreen-loader";
+import FullscreenLoader from "@/components/shared/fullscreen-loader";
 
 const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 

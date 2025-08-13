@@ -6,6 +6,7 @@ import { OrganizationSwitcher, UserButton } from '@clerk/nextjs'
 
 import DocumentInput from './document-input'
 import EditorMenubar from './editor-menubar'
+import { Avatars } from './avatars'
 
 const EditorNavbar = () => {
   return (
@@ -20,6 +21,7 @@ const EditorNavbar = () => {
         </div>
       </div>
       <div className="flex gap-3 items-center pl-6">
+        <Avatars />
         <OrganizationSwitcher
           afterCreateOrganizationUrl="/"
           afterLeaveOrganizationUrl="/"

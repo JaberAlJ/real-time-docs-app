@@ -8,7 +8,7 @@ interface FullscreenLoaderProps {
 const FullscreenLoader = ({ label }: FullscreenLoaderProps) => {
     return (
         <div className='min-h-screen flex flex-col items-center justify-center gap-2'>
-            <LoaderIcon className='size-6 text-muted-foreground animate-spin' />
+            <LoaderIcon className='size-6 text-blue-400 animate-spin' />
             {label && <p className='text-sm text-muted-foreground'>{label}</p>}
         </div>
     )
