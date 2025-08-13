@@ -92,6 +92,31 @@ export const getDocumentById = query({
     },
 });
 
+export const getByIds = query({
+    args: { ids: v.array(v.id("documents")) },
+    handler: async (ctx, { ids }) => {
+        const documents = [];
+
+        for (const id of ids) {
+            const document = await ctx.db.get(id);
+
+            if (document) {
+                documents.push({
+                    id: document._id,
+                    name: document.title,
+                });
+            } else {
+                documents.push({
+                    id: id,
+                    name: "Deleted",
+                });
+            }
+        };
+
+        return documents;
+    },
+});
+
 export const removeById = mutation({
     args: { id: v.id("documents") },
     handler: async (ctx, args) => {

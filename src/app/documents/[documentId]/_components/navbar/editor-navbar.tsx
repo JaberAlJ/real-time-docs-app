@@ -1,12 +1,14 @@
 import React from 'react'
 
+import { OrganizationSwitcher, UserButton } from '@clerk/nextjs'
+
 import Image from 'next/image'
 import Link from 'next/link'
-import { OrganizationSwitcher, UserButton } from '@clerk/nextjs'
 
 import DocumentInput from './document-input'
 import EditorMenubar from './editor-menubar'
 import { Avatars } from './avatars'
+import { Inbox } from './inbox'
 
 const EditorNavbar = () => {
   return (
@@ -22,6 +24,7 @@ const EditorNavbar = () => {
       </div>
       <div className="flex gap-3 items-center pl-6">
         <Avatars />
+        <Inbox />
         <OrganizationSwitcher
           afterCreateOrganizationUrl="/"
           afterLeaveOrganizationUrl="/"
