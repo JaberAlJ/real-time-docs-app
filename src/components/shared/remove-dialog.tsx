@@ -56,11 +56,11 @@ const RemoveDialog = ({
                         onClick={(e) => {
                             e.stopPropagation();
                             setIsRemoving(true);
+                            router.push('/');
                             remove({ id: documentId })
                                 .catch(() => toast.error("Something went wrong"))
                                 .then(() => {
                                     toast.success("Document removed successfully");
-                                    router.push('/')
                                 }).finally(() => setIsRemoving(false));
                         }}
                     >
