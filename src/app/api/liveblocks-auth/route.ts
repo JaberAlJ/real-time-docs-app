@@ -35,7 +35,7 @@ export async function POST(req: Request) {
 
     if (!isOwner && !isOrganizationMember) {
         return new Response("Unauthorized", { status: 401 }) 
-    }
+    };
 
     const name = user.fullName ?? user.primaryEmailAddress?.emailAddress ?? "Anonymous";
     

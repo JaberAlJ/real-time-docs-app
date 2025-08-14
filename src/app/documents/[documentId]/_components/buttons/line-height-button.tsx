@@ -4,13 +4,7 @@ import {
     DropdownMenuContent, 
     DropdownMenuTrigger, 
 } from "@/components/ui/dropdown-menu";
-import { 
-    AlignCenterIcon, 
-    AlignJustifyIcon, 
-    AlignLeftIcon, 
-    AlignRightIcon,
-    ListCollapseIcon,
-} from "lucide-react";
+import { ListCollapseIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const LineHeightButton = () => {
