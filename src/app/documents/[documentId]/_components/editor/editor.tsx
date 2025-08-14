@@ -115,6 +115,7 @@ const Editor = ({ initialContent }: EditorProps) => {
             FontSizeExtension,
             LineHeightExtension,
         ],
+        autofocus: true,
         immediatelyRender: false,
     })
 
